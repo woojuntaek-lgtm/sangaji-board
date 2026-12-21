@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f1e">
+<title>산가지 셈판</title>
+<!-- meta:v2 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정필 수심명">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="산가지 셈판">
+<meta property="og:description" content="Mathe 13 부록 — 산가지로 수 놓기(세로식·가로식 번갈아), 하국주의 두 정사각형 문제 풀이, 공 속 정육면체의 한 변">
+<meta property="og:url" content="https://woojuntaek-lgtm.github.io/sangaji-board/">
+<meta name="twitter:card" content="summary">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="산가지 셈판">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f1e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffd166' font-family='sans-serif' font-weight='700'%3E%EC%82%B0%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Mathe 13 부록 — 산가지로 수 놓기(세로식·가로식 번갈아), 하국주의 두 정사각형 문제 풀이, 공 속 정육면체의 한 변">
+<style>:root{--bg:#0b0f1e;--card:#131a30;--card2:#1b2442;--fg:#eef2ff;--mut:#a4b0cf;--line:#2b3760;--am:#ffd166;--ok:#5fcf8f;--bad:#ff7a6a;--sky:#8fc3ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+h1{font-size:22px;margin:8px 0 2px}.sub{color:var(--mut);font-size:13.5px;margin:0 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:9px 2px;font-size:13px;font-weight:700}
+.tabs button.on{background:var(--am);color:#1b1404;border-color:var(--am)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.card h2{font-size:17px;margin:0 0 6px}.card p{margin:6px 0;font-size:14.5px}
+.mut{color:var(--mut);font-size:13px}
+.btn{display:inline-block;background:var(--am);color:#1b1404;border:0;border-radius:12px;padding:10px 15px;font-size:15px;font-weight:800;margin:4px 4px 4px 0}
+.btn.ghost{background:var(--card2);color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+canvas{width:100%;display:block;border-radius:12px;background:#090d1a;touch-action:manipulation}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--am)}
+input[type=number],select{background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:15px;max-width:100%}
+.res{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14.5px}
+.tl{border-left:2px solid var(--am);margin:8px 0 0 6px;padding-left:14px}.tl div{margin:0 0 10px;font-size:14px}.tl b{color:var(--am)}
+label.ck{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:12px;padding:10px;margin:6px 0;font-size:14.5px}
+label.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--am);flex:none}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14.5px}
+.opt.ok{border-color:var(--ok);background:rgba(95,207,143,.15)}.opt.no{border-color:var(--bad);background:rgba(255,122,106,.12)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.note{font-size:12.5px;color:var(--mut);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.big{font-size:26px;font-weight:800}
+.foot{text-align:center;font-size:12px;color:#8a8a8a;margin:18px 0 calc(24px + env(safe-area-inset-bottom))}.foot a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>산가지 셈판</h1>
+<p class="sub">Mathe 13 홍정하 부록 · 정필 수심명</p>
+<div class="tabs"><button class="on" data-t="t1">① 산가지</button><button data-t="t2">② 두 정사각형</button><button data-t="t3">③ 공 속 정육면체</button></div>
+<section id="t1"><div class="card"><h2>수를 산가지로</h2><p>일의 자리는 세로, 십의 자리는 가로… 자리마다 번갈아 놓아 헷갈리지 않게 했습니다.</p><input type="number" id="sn" value="648" min="0" max="99999" style="width:140px"><canvas id="sc" width="520" height="150"></canvas><p class="mut">648냥 = 360명 × 1냥 8전(1.8냥). 대담의 첫 문제입니다.</p></div></section><section id="t2" hidden><div class="card"><h2>넓이의 합과 변의 차</h2><div class="row"><span>넓이 합</span><input type="number" id="sa" value="468" style="width:100px"><span>변의 차</span><input type="number" id="sd" value="6" style="width:80px"></div>
+<canvas id="qc" width="520" height="200"></canvas><div class="res" id="qr"></div><p class="mut">작은 변을 x(천원)로 두면 x² + (x+차)² = 넓이 합 → 이차방정식.</p></div></section><section id="t3" hidden><div class="card"><h2>홍정하의 반격</h2><p>공의 지름 <b id="dv"></b></p><input type="range" id="d" min="2" max="30" value="14"><div class="res" id="cr"></div>
+<p class="mut">공에 꼭 맞게 박힌 정육면체는 대각선이 공의 지름과 같습니다: 한 변 = 지름 ÷ √3. 실제 대담의 문제는 무게·두께까지 얽힌 고차방정식이었습니다.</p></div>
+<div class="card"><div class="tl"><div><b>1684년</b> · 홍정하, 산원 집안(중인)에서 태어남.</div><div><b>1713년</b> · 숙종 때 한양, 청 사신 하국주와 수학 대담.</div><div><b>구일집</b> · 대담과 산학을 기록. 산가지와 천원술의 전통.</div></div></div></section>
+<p class="note">배움을 돕는 무료 앱입니다. 그림은 원리를 보여 주는 개념도이며, 숫자는 직접 계산한 값입니다.</p>
+<div class="foot">정필 수심명 · <a href="https://blog.naver.com/omyman" target="_blank" rel="noopener">블로그</a> · 성찰과 배움을 돕는 무료 앱</div>
+</div>
+<script>
+(function(){"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var touched=false;document.addEventListener("pointerdown",function(){touched=true},{once:true});
+function buzz(ms){try{if(touched&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+$$("canvas").forEach(function(cv){cv.dataset.h=(cv.height/cv.width).toFixed(4)});
+function fit(cv){if(typeof cv==="string")cv=$(cv);var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(10,r.width);cv.width=Math.round(w*d);cv.height=Math.round(w*cv.dataset.h*d);var c=cv.getContext("2d");c.setTransform(d,0,0,d,0,0);return{c:c,w:w,h:w*cv.dataset.h}}
+function rr(c,x,y,w,h,r){r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+var CUR="t1",DRAW={};
+$$(".tabs button").forEach(function(b){b.addEventListener("click",function(){$$(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});$$("section").forEach(function(s){s.hidden=s.id!==b.dataset.t});CUR=b.dataset.t;if(DRAW[CUR])DRAW[CUR]();window.scrollTo(0,0)})});
+window.addEventListener("resize",function(){if(DRAW[CUR])DRAW[CUR]()});
+function quiz(box,items){var el=$(box);items.forEach(function(q,qi){var d=document.createElement("div");d.className="card";d.innerHTML="<p><b>Q"+(qi+1)+". "+q.q+"</b></p>";q.o.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=o;b.addEventListener("click",function(){d.querySelectorAll(".opt").forEach(function(x,j){x.disabled=true;if(j===q.a)x.classList.add("ok")});if(i!==q.a)b.classList.add("no");buzz(i===q.a?20:60);var e=document.createElement("p");e.className="mut";e.innerHTML=(i===q.a?"정답! ":"아쉬워요. ")+q.e;d.appendChild(e)});d.appendChild(b)});el.appendChild(d)})}
+
+
+function rod(c,x,y,d,vert,s){if(!d)return;var five=d>=6,ones=five?d-5:d;c.strokeStyle="#ffd166";c.lineWidth=4;c.lineCap="round";if(vert){for(var i=0;i<ones;i++){var xx=x+i*s*.22;c.beginPath();c.moveTo(xx,y);c.lineTo(xx,y+s);c.stroke()}if(five){c.beginPath();c.moveTo(x-s*.1,y-s*.15);c.lineTo(x+s*.9,y-s*.15);c.stroke()}}else{for(i=0;i<ones;i++){var yy=y+i*s*.22;c.beginPath();c.moveTo(x,yy);c.lineTo(x+s*.9,yy);c.stroke()}if(five){c.beginPath();c.moveTo(x+s*.45,y-s*.2);c.lineTo(x+s*.45,y+s*1.05);c.stroke()}}}
+function ds(){var n=Math.max(0,Math.floor(+$("#sn").value||0)),dg=String(n).split("").map(Number),F=fit("#sc"),c=F.c,w=F.w,h=F.h;c.clearRect(0,0,w,h);var s=Math.min(60,(w-20)/dg.length*.8);
+ dg.forEach(function(d,i){var place=dg.length-1-i,x=10+i*(w-20)/dg.length;rod(c,x+s*.1,h/2-s/2,d,place%2===0,s);c.fillStyle="#a4b0cf";c.font="12px sans-serif";c.fillText(d===0?"(빈칸)":d,x+s*.2,h-8)})}
+$("#sn").oninput=ds;DRAW.t1=ds;
+function dq(){var A=+$("#sa").value||0,D=+$("#sd").value||0,disc=4*D*D-8*(D*D-A),x=(-2*D+Math.sqrt(Math.max(0,disc)))/4;var F=fit("#qc"),c=F.c,w=F.w,h=F.h;c.clearRect(0,0,w,h);
+ if(!(x>0)){$("#qr").textContent="양수인 해가 없습니다.";return}var y=x+D,s=Math.min((h-20)/y,(w-30)/(x+y));c.fillStyle="#7ee0a0";c.fillRect(10,h-10-x*s,x*s,x*s);c.fillStyle="#ffd166";c.fillRect(20+x*s,h-10-y*s,y*s,y*s);c.fillStyle="#0b0f1e";c.font="bold 13px sans-serif";c.textAlign="center";c.fillText(+x.toFixed(3),10+x*s/2,h-10-x*s/2+4);c.fillText(+y.toFixed(3),20+x*s+y*s/2,h-10-y*s/2+4);
+ $("#qr").innerHTML="작은 쪽 <b>"+(+x.toFixed(3))+"자</b>, 큰 쪽 <b>"+(+y.toFixed(3))+"자</b> (확인: "+(+(x*x).toFixed(2))+" + "+(+(y*y).toFixed(2))+" = "+(+(x*x+y*y).toFixed(2))+")"}
+["#sa","#sd"].forEach(function(s){$(s).oninput=dq});DRAW.t2=dq;
+function dc(){var d=+$("#d").value;$("#dv").textContent=d+"치";var a=d/Math.sqrt(3);$("#cr").innerHTML="정육면체 한 변 ≈ <b>"+a.toFixed(3)+"치</b> · 공 부피 "+(Math.PI*d*d*d/6).toFixed(1)+" · 정육면체 부피 "+(a*a*a).toFixed(1)+" (세제곱치)"}
+$("#d").oninput=dc;DRAW.t3=dc;
+
+if(DRAW.t1)DRAW.t1();
+})();
+</script>
+</body>
+</html>
